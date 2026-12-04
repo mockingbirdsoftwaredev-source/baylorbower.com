@@ -1,0 +1,48 @@
+@font-face{font-family:Fraunces;src:url(../fonts/fraunces.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:Inter;src:url(../fonts/inter.woff2) format("woff2");font-weight:400 600;font-display:swap}
+/* stand-ins sized to match, so nothing moves when the real ones arrive */
+@font-face{font-family:"Fraunces stand-in";src:local("Georgia");size-adjust:99%;ascent-override:99%;descent-override:26%;line-gap-override:0%}
+@font-face{font-family:"Inter stand-in";src:local("Segoe UI"),local("Roboto"),local("Helvetica Neue"),local("Arial");size-adjust:107%;ascent-override:90%;descent-override:22.5%;line-gap-override:0%}
+:root{--cream:#f8efe3;--night:#12162c;--g:clamp(1.5rem,6.5vw,7rem);--display:Fraunces,"Fraunces stand-in","Iowan Old Style","Palatino Linotype",Georgia,serif}
+*{box-sizing:border-box}
+html{background:#d9a086;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 1.0625rem/1.6 Inter,"Inter stand-in","Segoe UI",system-ui,sans-serif;color:var(--cream);background:#12162c;-webkit-font-smoothing:antialiased}
+h1,h2,p,dl,dd,dt,ul{margin:0;padding:0}
+ul{list-style:none}
+.nb{white-space:nowrap}
+p{text-wrap:pretty}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.24em;text-decoration-color:color-mix(in srgb,currentColor 48%,transparent);transition:text-decoration-color .2s}
+a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:2px solid currentColor;outline-offset:5px;border-radius:.3rem}
+/* the same sky, all at once */
+header{background:url(/grain.png) 0 0/128px,linear-gradient(#d9a086,#cb9077 34%,#a9756a 52%,#865a5a 64%,#5d4a5e 77%,#3f4058 87%,#232a45 94%,#12162c);color:var(--night);padding:1.2rem var(--g) clamp(11rem,34vh,18rem)}
+header nav{display:flex;justify-content:flex-end;gap:1.8rem;margin-bottom:clamp(2.5rem,9vh,6rem)}
+header nav a{padding:.45rem 0;text-decoration:none}
+header nav a:hover{text-decoration:underline}
+h1{font:300 clamp(3.2rem,1.8rem + 5.6vw,6.4rem)/.98 var(--display);letter-spacing:-.025em}
+main{padding:1rem var(--g) 3rem;max-width:66rem}
+section+section{margin-top:clamp(3rem,8vh,4.8rem)}
+h2{font:300 clamp(1.9rem,1.5rem + 1.5vw,2.8rem)/1.05 var(--display);letter-spacing:-.015em;margin-bottom:1.1rem}
+main p{max-width:38rem}
+.lead{font-size:clamp(1.12rem,1.04rem + .4vw,1.3rem);line-height:1.6;max-width:42rem!important}
+.go{display:flex;flex-wrap:wrap;gap:.8rem 1.6rem;align-items:center;margin-top:1.5rem}
+.btn{display:inline-block;font-weight:600;line-height:1.1;background:var(--cream);color:var(--night);padding:.95em 1.7em;border-radius:2em;text-decoration:none;transition:background .2s}
+.btn:hover{background:#fff}
+dl div{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:.1rem 2rem;padding:.62rem 0}
+dt{font-weight:500}
+dd{opacity:.9}
+.years dt{font-weight:400;font-variant-numeric:tabular-nums}
+.years b{font-weight:500}
+section ul{display:flex;flex-wrap:wrap;gap:.5rem 1.8rem;margin-top:.9rem}
+footer{padding:1.6rem var(--g) 3rem;font-size:.94rem}
+@media (max-width:640px){
+  dl div{grid-template-columns:1fr}
+}
+@media print{
+  header{background:none;color:#000;padding:0 0 1rem}
+  header nav,.go,footer{display:none}
+  body{background:#fff;color:#000;font-size:11pt}
+  main{padding:0}
+  section+section{margin-top:1.2rem}
+  a{text-decoration:none}
+}

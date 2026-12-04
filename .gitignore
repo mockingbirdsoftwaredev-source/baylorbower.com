@@ -1,0 +1,18 @@
+node_modules/
+dist/
+preview/
+preview-files.json
+spike/
+.qa/
+art/
+# private: never publish
+research_notes/
+reports/
+source-assets/
+HANDOFF.md
+# only useful on the machine that has the original photos
+tools/photos.mjs
+tour-*.jpg
+archive-v1/
+archive-v2/
+deploy/

@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><body style="background:transparent"><script type="module">
+import { JackProgram, STEEL, jackLin } from '/src/engine/jack.ts';
+import { qAsterisk, hexLin } from '/src/engine/math.ts';
+window.render = (size, spin = -0.17, paper = '#8a8577', shadow = 0) => {
+  const c = document.createElement('canvas'); c.width = c.height = size;
+  const gl = c.getContext('webgl2', { alpha: true, premultipliedAlpha: true, preserveDrawingBuffer: true });
+  gl.viewport(0, 0, size, size); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  const p = new JackProgram(gl);
+  return p.ready.then(() => {
+  gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT);
+  p.draw(size, size, size / 2, size / 2, size * 0.47, qAsterisk(spin), jackLin(STEEL), STEEL.m, hexLin(paper), shadow, 1);
+  const url = c.toDataURL('image/png');
+  gl.getExtension('WEBGL_lose_context')?.loseContext();
+  return url.split(',')[1];
+  });
+};
+window.ok = true;
+</script></body>
